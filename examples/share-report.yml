@@ -1,0 +1,139 @@
+app:
+  description: Check FileFerry credits, share one report for a day, and return its download link.
+  icon: 📄
+  icon_background: '#E0F2FE'
+  mode: workflow
+  name: FileFerry — Share a report
+  use_icon_as_answer_icon: false
+dependencies:
+  - type: package
+    value:
+      plugin_unique_identifier: tinysmartapps/fileferry:1.0.0@7edad00de514968411096011be4124978ee9d9b06677fbcffcc5f00570eff636
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      enabled: false
+  graph:
+    edges:
+      - id: link-1
+        type: custom
+        source: '1001'
+        sourceHandle: source
+        target: '1002'
+        targetHandle: target
+        data:
+          sourceType: start
+          targetType: tool
+          isInIteration: false
+          isInLoop: false
+      - id: link-2
+        type: custom
+        source: '1002'
+        sourceHandle: source
+        target: '1003'
+        targetHandle: target
+        data:
+          sourceType: tool
+          targetType: tool
+          isInIteration: false
+          isInLoop: false
+      - id: link-3
+        type: custom
+        source: '1003'
+        sourceHandle: source
+        target: '1004'
+        targetHandle: target
+        data:
+          sourceType: tool
+          targetType: end
+          isInIteration: false
+          isInLoop: false
+    nodes:
+      - id: '1001'
+        type: custom
+        position: {x: 80, y: 180}
+        sourcePosition: right
+        targetPosition: left
+        data:
+          type: start
+          title: User Input
+          variables:
+            - variable: report
+              label: Report
+              type: file
+              allowed_file_types: [document, image]
+              allowed_file_upload_methods: [local_file]
+              allowed_file_extensions: []
+              required: true
+      - id: '1002'
+        type: custom
+        position: {x: 390, y: 180}
+        sourcePosition: right
+        targetPosition: left
+        data:
+          type: tool
+          title: Get Credits
+          provider_id: tinysmartapps/fileferry/fileferry
+          provider_name: tinysmartapps/fileferry/fileferry
+          provider_type: builtin
+          plugin_id: tinysmartapps/fileferry
+          tool_name: get_credits
+          tool_label: Get Credits
+          tool_configurations: {}
+          tool_parameters: {}
+          tool_node_version: '2'
+      - id: '1003'
+        type: custom
+        position: {x: 700, y: 180}
+        sourcePosition: right
+        targetPosition: left
+        data:
+          type: tool
+          title: Share File
+          provider_id: tinysmartapps/fileferry/fileferry
+          provider_name: tinysmartapps/fileferry/fileferry
+          provider_type: builtin
+          plugin_id: tinysmartapps/fileferry
+          tool_name: share_file
+          tool_label: Share File
+          tool_configurations:
+            keep_for_days:
+              type: constant
+              value: 1
+            direct_download:
+              type: constant
+              value: false
+          tool_parameters:
+            file:
+              type: variable
+              value: ['1001', report]
+          tool_node_version: '2'
+      - id: '1004'
+        type: custom
+        position: {x: 1010, y: 180}
+        sourcePosition: right
+        targetPosition: left
+        data:
+          type: end
+          title: Output
+          outputs:
+            - variable: download_url
+              value_selector: ['1003', download_url]
+              value_type: string
+            - variable: file_name
+              value_selector: ['1003', file_name]
+              value_type: string
+            - variable: file_size
+              value_selector: ['1003', file_size]
+              value_type: number
+            - variable: storage_before
+              value_selector: ['1002', remaining_storage_byte_days]
+              value_type: number
+            - variable: bandwidth_before
+              value_selector: ['1002', remaining_bandwidth_bytes]
+              value_type: number
+    viewport: {x: 0, y: 0, zoom: 0.85}

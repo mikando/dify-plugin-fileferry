@@ -1,0 +1,78 @@
+identity:
+  name: share_file
+  author: tinysmartapps
+  label:
+    en_US: Share File
+description:
+  human:
+    en_US: Upload one file to FileFerry and return a temporary download link.
+  llm: Share a single file externally only when the user requests it. Each successful share consumes storage credits.
+parameters:
+  - name: file
+    type: file
+    required: true
+    form: llm
+    label:
+      en_US: File
+    human_description:
+      en_US: A single file from a workflow input or a preceding tool.
+    llm_description: The specific Dify file the user asked to share.
+  - name: file_name
+    type: string
+    form: form
+    label:
+      en_US: File name
+    human_description:
+      en_US: Include the extension or leave blank to keep the original name.
+  - name: keep_for_days
+    type: number
+    form: form
+    required: true
+    min: 1
+    max: 365
+    precision: 0
+    default: 1
+    label:
+      en_US: Keep for days
+    human_description:
+      en_US: Number of days before the link expires (1–365).
+  - name: download_password
+    type: secret-input
+    form: form
+    label:
+      en_US: Download password
+    human_description:
+      en_US: Optional password for the recipient. Use a secret variable and send it separately.
+  - name: direct_download
+    type: boolean
+    form: form
+    default: false
+    label:
+      en_US: Direct download
+    human_description:
+      en_US: Skip the branded download page. The password still applies.
+  - name: logo_url
+    type: string
+    form: form
+    label:
+      en_US: Logo URL
+    human_description:
+      en_US: Optional public HTTPS image URL.
+output_schema:
+  type: object
+  properties:
+    download_url:
+      type: string
+      description: Temporary download link.
+    file_name:
+      type: string
+      description: Name of the shared file.
+    file_size:
+      type: number
+      description: File size in bytes.
+    keep_for_days:
+      type: number
+      description: Link lifetime in days.
+extra:
+  python:
+    source: tools/share_file.py

@@ -1,0 +1,22 @@
+identity:
+  name: get_credits
+  author: tinysmartapps
+  label:
+    en_US: Get Credits
+description:
+  human:
+    en_US: Check remaining storage in byte-days and download traffic in bytes.
+  llm: Check available FileFerry storage and download credits without uploading a file.
+parameters: []
+output_schema:
+  type: object
+  properties:
+    remaining_storage_byte_days:
+      type: number
+      description: Available storage in bytes multiplied by days.
+    remaining_bandwidth_bytes:
+      type: number
+      description: Remaining download traffic in bytes.
+extra:
+  python:
+    source: tools/get_credits.py

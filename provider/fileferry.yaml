@@ -1,0 +1,23 @@
+identity:
+  author: tinysmartapps
+  name: fileferry
+  label:
+    en_US: FileFerry
+  description:
+    en_US: Share files for a limited time and check available credits.
+  icon: icon.svg
+credentials_for_provider:
+  upload_token:
+    type: secret-input
+    required: true
+    label:
+      en_US: Upload token
+    help:
+      en_US: In a FileFerry client, open Settings → Upload token → Copy upload token.
+    url: https://fileferry.tinysmartapps.com/
+tools:
+  - tools/share_file.yaml
+  - tools/get_credits.yaml
+extra:
+  python:
+    source: provider/fileferry.py
